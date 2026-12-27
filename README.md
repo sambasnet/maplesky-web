@@ -1,16 +1,17 @@
-# MapleSky Travels Inc. - Landing Page
+# MapleSky Travels Inc. - Website
 
-A production-ready Next.js 14 landing page for MapleSky Travels Inc. featuring an airport departure board (GIDS) animated display and email capture.
+A production-ready single-page Next.js 14 website for **MapleSky Travels Inc.** showcasing corporate retreats, luxury cruises, bespoke family vacations, industry credentials, featured destinations, client testimonials, and inquiry capture.
 
 ## Features
 
-- **Next.js 14+** with App Router
-- **TypeScript** for type safety
-- **Tailwind CSS** for styling
-- **Framer Motion** for smooth animations
-- **SEO Optimized** with full metadata, OG tags, and Twitter cards
-- **Responsive** mobile-first design
-- **Accessible** with ARIA labels and keyboard navigation
+- **Single-Page Travel Showcase**: Hero, Services, Why Choose Us / Trust, Featured Destinations, Client Reviews & Office Map, and Quote/Waitlist CTA
+- **Circle Reveal Navigation**: Full-screen `clip-path: circle()` menu blooming directly from the menu toggle button (desktop & mobile)
+- **Airplane Track Scroll Progress**: Gliding airplane icon and brand-red flight trail synced to scroll position across the top of the viewport
+- **Scramble Text Animation**: Departure-board style character scramble reveal on the hero welcome header
+- **Scroll-Reveal ("Curtain") Footer**: Sticky footer uncovered smoothly as the main page content scrolls up
+- **Cream & Brand Red Theme**: Consistent `#F7F3E9` cream and `#D32F2F` brand red visual identity
+- **Tech Stack**: Next.js 14 (App Router), TypeScript, Tailwind CSS, and Framer Motion
+- **SEO & Accessibility**: Full metadata, OpenGraph/Twitter tags, ARIA labels, keyboard navigation, and `prefers-reduced-motion` support
 
 ## Getting Started
 
@@ -23,8 +24,8 @@ A production-ready Next.js 14 landing page for MapleSky Travels Inc. featuring a
 
 ```bash
 # Clone the repository
-git clone https://github.com/mapleskytravels/landing.git
-cd landing
+git clone https://github.com/sambasnet/maplesky-web.git
+cd maplesky-web
 
 # Install dependencies
 npm install
@@ -36,7 +37,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the page.
+Open [http://localhost:3000](http://localhost:3000) to view the website locally.
 
 ## Deployment
 
@@ -87,7 +88,7 @@ jobs:
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/api/health` | GET | Health check |
-| `/api/subscribe` | POST | Email subscription |
+| `/api/subscribe` | POST | Email / quote list subscription |
 | `/api/chat` | POST | Chat placeholder |
 
 ## Environment Variables
@@ -112,13 +113,25 @@ jobs:
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
+│   ├── AirplaneScrollProgress.tsx
 │   ├── Navbar.tsx
+│   ├── Logo.tsx
 │   ├── Hero.tsx
-│   ├── GidsDisplay.tsx
+│   ├── ScrambleText.tsx
+│   ├── Services.tsx
+│   ├── TrustSection.tsx
+│   ├── Destinations.tsx
+│   ├── ReviewsMap.tsx
 │   ├── CtaSection.tsx
 │   └── Footer.tsx
 ├── lib/
 │   └── utils.ts
+├── public/
+│   ├── MapleSky-logonew.svg
+│   ├── bali-resort.jpg
+│   ├── corporate-retreat.jpg
+│   ├── luxury-cruise.jpg
+│   └── swiss-alps.jpg
 ├── .env.example
 ├── next.config.js
 ├── package.json
@@ -131,8 +144,7 @@ jobs:
 
 - Lighthouse Performance: 95+
 - Core Web Vitals optimized
-- Image optimization with next/image
-- Font optimization with next/font
+- Font optimization with `next/font`
 - Security headers configured
 
 ## License
