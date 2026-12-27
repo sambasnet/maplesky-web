@@ -97,7 +97,7 @@ export default function Footer() {
         {/* Bottom Copyright Row */}
         <div className="mt-8 pt-6 border-t border-brand/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-brand/60">
           <p className="text-center sm:text-left">
-            &copy; {currentYear} MapleSky Travels Inc. All rights reserved. <span className="mx-2">|</span> BC Reg. #72846 <span className="mx-2">|</span> IATA Accredited Agency
+            &copy; {currentYear} MapleSky Travels Inc. All rights reserved. <span className="mx-2">|</span> IATA Accredited Agency
           </p>
           <a
             href="#home"

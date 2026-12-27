@@ -252,8 +252,8 @@ export default function Navbar({ links = [] }: NavbarProps) {
               className="max-w-5xl w-full mx-auto pt-6 border-t border-cream/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
             >
               <div className="text-sm text-cream/75 space-y-1">
-                <p>info@mapleskytravels.com &bull; +1 (587) 590-4895</p>
-                <p className="text-cream/50 text-xs">Delta, BC &bull; IATA Accredited Agency</p>
+                <p>info@mapleskytravels.ca &bull; +1 (587) 590-4895</p>
+                <p className="text-cream/50 text-xs">Edmonton, AB &bull; IATA Accredited Agency</p>
               </div>
               <a
                 href="#notify"

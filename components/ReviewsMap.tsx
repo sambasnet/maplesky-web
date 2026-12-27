@@ -138,10 +138,10 @@ export default function ReviewsMap() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {/* Google Map Iframe Placeholder - Delta, BC */}
+              {/* Google Map Iframe - Edmonton, AB */}
               <iframe
                 title="MapleSky Travels Office Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d83491.75841443657!2d-123.0186716!3d49.091178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5485dfbdf0ecbfb7%3A0xe54d2ad92178ad3a!2sDelta%2C%20BC%2C%20Canada!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                src="https://maps.google.com/maps?q=565%20Griesbach%20Parade%2C%20Edmonton%2C%20Alberta%2C%20T5E%200A9%2C%20Canada&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -156,15 +156,15 @@ export default function ReviewsMap() {
               <div className="space-y-2">
                 <h4 className="font-bold text-base">Headquarters</h4>
                 <p className="text-cream/80">
-                  Suite 204, 8047 120 St,<br />
-                  Delta, BC V4C 6P7,<br />
+                  #115 - 565 Griesbach Parade,<br />
+                  Edmonton, Alberta, T5E 0A9<br />
                   Canada
                 </p>
               </div>
               <div className="space-y-2">
                 <h4 className="font-bold text-base">Get in Touch</h4>
                 <p className="text-cream/80">
-                  Email: <a href="mailto:info@mapleskytravels.com" className="underline hover:text-white">info@mapleskytravels.com</a>
+                  Email: <a href="mailto:info@mapleskytravels.ca" className="underline hover:text-white">info@mapleskytravels.ca</a>
                 </p>
                 <p className="text-cream/80">
                   Phone: <a href="tel:+15875904895" className="underline hover:text-white">+1 (587) 590-4895</a>
