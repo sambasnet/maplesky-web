@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import GidsDisplay from './GidsDisplay'
+import ScrambleText from './ScrambleText'
 
 /**
  * Scroll indicator component
@@ -13,7 +13,7 @@ function ScrollIndicator() {
       className="absolute bottom-8 left-1/2 -translate-x-1/2"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 3, duration: 0.5 }}
+      transition={{ delay: 0.8, duration: 0.5 }}
     >
       <motion.div
         animate={{ y: [0, 8, 0] }}
@@ -49,12 +49,12 @@ function ScrollIndicator() {
 
 /**
  * Hero Section Component
- * Full viewport hero with GIDS Display
+ * Full viewport hero section
  *
  * Features:
  * - Full viewport height (100vh)
  * - Cream background
- * - Centered GIDS display
+ * - Centered headline, description, and CTA buttons
  * - Scroll indicator
  * - Staggered fade-in animations
  */
@@ -62,43 +62,69 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-screen pt-24 pb-16 flex flex-col items-center justify-center overflow-hidden"
       aria-labelledby="hero-heading"
       style={{
         background: '#F7F3E9',
       }}
     >
+      {/* Background Decorative Blur Blobs */}
+      <div className="absolute top-1/4 -left-40 w-96 h-96 bg-brand/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-40 w-96 h-96 bg-brand/5 rounded-full blur-3xl pointer-events-none" />
+
       {/* Decorative top border */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-brand to-transparent" />
 
-      {/* Decorative side elements */}
-      <div className="absolute left-4 md:left-8 top-1/4 w-px h-32 bg-gradient-to-b from-transparent via-brand/30 to-transparent" />
-      <div className="absolute right-4 md:right-8 top-1/4 w-px h-32 bg-gradient-to-b from-transparent via-brand/30 to-transparent" />
-
       {/* Main content */}
-      <div className="relative z-10 w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Pre-heading */}
+      <div className="relative z-10 w-full max-w-4xl px-4 sm:px-6 lg:px-8 mx-auto text-center space-y-6">
         <motion.p
-          className="text-center text-brand text-sm md:text-base uppercase tracking-[0.3em] mb-4"
+          className="text-brand text-[11pt] sm:text-[12.5pt] uppercase tracking-[0.25em] font-semibold font-mono"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <ScrambleText text="Welcome to MapleSky Travels Inc." />
+        </motion.p>
+
+        <motion.h1
+          id="hero-heading"
+          className="text-4xl sm:text-5xl xl:text-6xl font-poppins font-bold text-gray-900 leading-tight"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
         >
-          Welcome to the Future of Travel
-        </motion.p>
+          Bespoke Corporate Retreats &amp; Luxury Vacations
+        </motion.h1>
 
-        {/* GIDS Display */}
-        <GidsDisplay />
-
-        {/* Post-heading */}
         <motion.p
-          className="text-center text-brand/60 text-sm md:text-base mt-8 max-w-md mx-auto"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5, duration: 1 }}
+          className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
         >
-          Experience travel reimagined. Our platform combines cutting-edge technology with personalized service to deliver unforgettable journeys.
+          Experience travel reimagined. We combine cutting-edge technology with personalized high-touch service to deliver flawless corporate retreats, luxury cruises, and curated worldwide vacations.
         </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          className="flex flex-wrap items-center justify-center gap-4 pt-2"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+        >
+          <a
+            href="#notify"
+            className="px-8 py-3.5 bg-brand text-cream rounded-full font-bold shadow-md hover:bg-brand/90 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            Request a Quote
+          </a>
+          <a
+            href="#services"
+            className="px-8 py-3.5 border-2 border-brand text-brand rounded-full font-bold hover:bg-brand hover:text-cream transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            Our Services
+          </a>
+        </motion.div>
       </div>
 
       {/* Scroll indicator */}

@@ -113,7 +113,7 @@ export default function CtaSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          Be the First to Know
+          Start Planning Your Next Journey
         </motion.h2>
 
         <motion.p
@@ -123,7 +123,7 @@ export default function CtaSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          Join our exclusive waitlist and get early access when we launch.
+          Contact our travel experts today for a bespoke itinerary quote, or join our list to receive exclusive premium travel offers and updates.
         </motion.p>
 
         {/* Email capture form */}

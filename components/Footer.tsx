@@ -1,41 +1,56 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { getCurrentYear } from '@/lib/utils'
 import Logo from './Logo'
 
 /**
  * Footer Component
- * Minimal responsive footer with social links and copyright
+ * Scroll-reveal (curtain) footer pinned beneath <main> via sticky bottom-0 z-0.
+ * As the user scrolls past the bottom of <main>, the footer is smoothly uncovered.
  */
 export default function Footer() {
   const currentYear = getCurrentYear()
 
   return (
     <footer
-      className="bg-cream py-8 md:py-12 border-t border-brand/10"
+      className="sticky bottom-0 z-0 bg-cream py-12 md:py-16 border-t border-brand/15"
       role="contentinfo"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <motion.div
-            className="flex flex-col items-center md:items-start gap-2"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          {/* Logo & Tagline */}
+          <div className="flex flex-col items-center md:items-start gap-2">
             <Logo size="medium" />
-          </motion.div>
+            <p className="text-brand/60 text-xs tracking-widest uppercase">
+              Redefining Travel Industry
+            </p>
+          </div>
+
+          {/* Quick Section Links */}
+          <nav
+            className="flex flex-wrap items-center justify-center gap-6 text-sm font-medium"
+            aria-label="Footer navigation"
+          >
+            <a href="#home" className="text-brand/70 hover:text-brand transition-colors">
+              Home
+            </a>
+            <a href="#services" className="text-brand/70 hover:text-brand transition-colors">
+              Services
+            </a>
+            <a href="#why-choose-us" className="text-brand/70 hover:text-brand transition-colors">
+              Why Us
+            </a>
+            <a href="#destinations" className="text-brand/70 hover:text-brand transition-colors">
+              Destinations
+            </a>
+            <a href="#contact" className="text-brand/70 hover:text-brand transition-colors">
+              Contact
+            </a>
+          </nav>
 
           {/* Social Links */}
-          <motion.nav
+          <nav
             className="flex items-center gap-4"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
             aria-label="Social media links"
           >
             {/* Twitter/X */}
@@ -76,18 +91,20 @@ export default function Footer() {
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
               </svg>
             </a>
-          </motion.nav>
+          </nav>
+        </div>
 
-          {/* Copyright */}
-          <motion.p
-            className="text-brand/30 text-sm"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+        {/* Bottom Copyright Row */}
+        <div className="mt-8 pt-6 border-t border-brand/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-brand/60">
+          <p className="text-center sm:text-left">
+            &copy; {currentYear} MapleSky Travels Inc. All rights reserved. <span className="mx-2">|</span> BC Reg. #72846 <span className="mx-2">|</span> IATA Accredited Agency
+          </p>
+          <a
+            href="#home"
+            className="text-brand font-semibold hover:text-brand/70 transition-colors inline-flex items-center gap-1"
           >
-            &copy; {currentYear} MapleSky Travels Inc. All rights reserved.
-          </motion.p>
+            Back to Top &uarr;
+          </a>
         </div>
       </div>
     </footer>
